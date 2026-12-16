@@ -56,9 +56,12 @@ P = ["#3c126e", "#5a189a", "#7b2cbf", "#9d4edd", "#c77dff", "#e0aaff"]
 EMPTY = "#1b1528"
 
 # Baslik animasyonu zamanlamasi (saniye)
-PORTRAIT_SECONDS = 4.4   # portre pikselleri bu surede tane tane dolar
-NAME_STEP = 0.018        # isimde her pikselin bir sonrakinden once bekledigi sure
-TEXT_AT = 5.0            # alt yazilar ve tarama cizgisi en erken bu anda baslar
+PORTRAIT_SECONDS = 6.0   # portre pikselleri bu surede tane tane dolar
+GRID_START = 0.3         # isim alaninda katki tablosu bu anda dolmaya baslar
+GRID_SPAN = 2.4          # tablo soldan saga bu surede dolar
+MORPH_START = 3.4        # tablo bu anda isme donusmeye baslar
+MORPH_SPAN = 2.8         # donusum soldan saga bu surede ilerler
+TEXT_AT = 7.0            # alt yazilar ve tarama cizgisi en erken bu anda baslar
 FONT = "'JetBrains Mono','Fira Code',Consolas,'Courier New',monospace"
 W = 900
 
@@ -210,30 +213,46 @@ def header():
 
     px, gap, x0 = 8, 1, 320
 
-    def name(text, y0, start, step):
-        """Isim harf harf, her harf de piksel piksel (rastgele sirayla) tane tane yazilir.
-        Her piksel once parlak beyaz-mor yanar, sonra kendi rengine oturur. Bitis zamanini dondurur."""
-        t = start
-        col = 0
+    heat = [EMPTY, P[1], P[2], P[3], P[4]]
+    heat_w = [0.38, 0.27, 0.18, 0.11, 0.06]
+
+    def name(text, y0, morph_start):
+        """Videodaki efekt: isim alani once bir GitHub katki tablosu (repo takip grafigi) gibi
+        soldan saga hafta hafta dolar; sonra tablo soldan saga isme donusur: harf olmayan
+        kareler soner, harf kareleri parlayarak isim rengine gecer. Bitis zamanini dondurur."""
+        cells, col = [], 0
         for ch in text:
             g = glyph(ch)
-            pix = [(col + c, r) for r, row in enumerate(g) for c, bit in enumerate(row) if bit == "1"]
-            rnd.shuffle(pix)
-            for c, r in pix:
-                x, y = x0 + c * (px + gap), y0 + r * (px + gap)
-                body.append(
-                    f'<rect x="{x}" y="{y}" width="{px}" height="{px}" rx="1.5" fill="url(#g)" opacity="0">'
-                    f'<animate attributeName="opacity" values="0;1" begin="{t:.2f}s" dur="0.12s" fill="freeze"/></rect>'
-                    f'<rect x="{x}" y="{y}" width="{px}" height="{px}" rx="1.5" fill="{P[5]}" opacity="0">'
-                    f'<animate attributeName="opacity" values="0;0.9;0" begin="{t:.2f}s" dur="0.45s" fill="freeze"/></rect>\n')
-                t += step
-            if pix:
-                t += step * 3  # harfler arasinda kisa nefes
+            for r, row in enumerate(g):
+                for c, bit in enumerate(row):
+                    cells.append((col + c, r, bit == "1"))
             col += len(g[0]) + 1
-        return t
+        # harfler arasindaki bosluk sutunlari da tabloya dahil
+        letter = {(c, r) for c, r, on in cells if on}
+        total = col - 1
+        last = 0
+        for c in range(total):
+            for r in range(9):
+                x, y = x0 + c * (px + gap), y0 + r * (px + gap)
+                appear = GRID_START + c / total * GRID_SPAN + rnd.random() * 0.35
+                morph = morph_start + c / total * MORPH_SPAN + rnd.random() * 0.2
+                last = max(last, morph)
+                color = rnd.choices(heat, heat_w)[0]
+                body.append(
+                    f'<rect x="{x}" y="{y}" width="{px}" height="{px}" rx="1.5" fill="{color}" opacity="0">'
+                    f'<animate attributeName="opacity" values="0;1" begin="{appear:.2f}s" dur="0.2s" fill="freeze"/>'
+                    f'<animate attributeName="opacity" values="1;0" begin="{morph:.2f}s" dur="0.4s" fill="freeze"/></rect>')
+                if (c, r) in letter:
+                    body.append(
+                        f'<rect x="{x}" y="{y}" width="{px}" height="{px}" rx="1.5" fill="url(#g)" opacity="0">'
+                        f'<animate attributeName="opacity" values="0;1" begin="{morph:.2f}s" dur="0.35s" fill="freeze"/></rect>'
+                        f'<rect x="{x}" y="{y}" width="{px}" height="{px}" rx="1.5" fill="{P[5]}" opacity="0">'
+                        f'<animate attributeName="opacity" values="0;0.9;0" begin="{morph:.2f}s" dur="0.6s" fill="freeze"/></rect>')
+            body.append("\n")
+        return last + 0.6
 
-    end = name("ŞERİFE NUR", 30, 0.4, NAME_STEP)
-    end = name("YILMAZ", 116, end + 0.2, NAME_STEP)
+    end = name("ŞERİFE NUR", 30, MORPH_START)
+    end = max(end, name("YILMAZ", 116, MORPH_START + 0.6))
     t = max(TEXT_AT, end + 0.3)  # isim bittikten sonra alt yazilar
     body += [
         f'<g opacity="0">{fade(t, 0.4)}<rect x="320" y="216" width="10" height="10" fill="{P[3]}"/>'
