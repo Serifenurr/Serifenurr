@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="318" viewBox="0 0 900 318" font-family="'JetBrains Mono','Fira Code',Consolas,'Courier New',monospace">
+<rect x="0.5" y="0.5" width="899" height="317" rx="14" fill="#0d0b14" stroke="#2a1f3d"/>
+<rect x="30" y="29" width="11" height="11" rx="2" fill="#9d4edd"/><text x="50" y="40" font-size="16" font-weight="700" fill="#e9ddff">about<tspan dx="12" font-size="13" font-weight="400" fill="#8f7fb3">git log --graph</tspan></text>
+<line x1="48" y1="78" x2="48" y2="278" stroke="#7b2cbf" stroke-width="3"/>
+<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.00s" dur="0.4s" fill="freeze"/>
+<circle cx="48" cy="78" r="8" fill="#0d0b14" stroke="#e0aaff" stroke-width="3"/>
+<text x="74" y="83" font-size="15"><tspan fill="#8f7fb3">a3f9c21</tspan> <tspan fill="#e0aaff" font-weight="700">(HEAD → main)</tspan> <tspan fill="#e9ddff" font-weight="600">yapay zekâ projeleri üzerinde çalışıyor</tspan></text>
+<text x="870" y="83" font-size="13" fill="#8f7fb3" text-anchor="end">şimdi</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.25s" dur="0.4s" fill="freeze"/>
+<rect x="42.0" y="112.0" width="12.0" height="12.0" rx="2" fill="#c77dff"/>
+<text x="74" y="123" font-size="15"><tspan fill="#8f7fb3">7d2e8b4</tspan> <tspan fill="#e9ddff" font-weight="600">DataDetective: CSV'den EDA, hipotez ve model önerisi</tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.50s" dur="0.4s" fill="freeze"/>
+<rect x="42.0" y="152.0" width="12.0" height="12.0" rx="2" fill="#9d4edd"/>
+<text x="74" y="163" font-size="15"><tspan fill="#8f7fb3">c41a9f0</tspan> <tspan fill="#e9ddff" font-weight="600">ai-talent-matcher ve Kod-Hekim'i geliştirdi</tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.75s" dur="0.4s" fill="freeze"/>
+<rect x="42.0" y="192.0" width="12.0" height="12.0" rx="2" fill="#c77dff"/>
+<text x="74" y="203" font-size="15"><tspan fill="#8f7fb3">58be3d7</tspan> <tspan fill="#e9ddff" font-weight="600">DekoHome ile takım halinde e-ticaret sitesi kurdu</tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="1.00s" dur="0.4s" fill="freeze"/>
+<rect x="42.0" y="232.0" width="12.0" height="12.0" rx="2" fill="#9d4edd"/>
+<text x="74" y="243" font-size="15"><tspan fill="#8f7fb3">1f0c6a2</tspan> <tspan fill="#e9ddff" font-weight="600">Flutter ile mobil uygulamalara başladı</tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="1.25s" dur="0.4s" fill="freeze"/>
+<rect x="42.0" y="272.0" width="12.0" height="12.0" rx="2" fill="#c77dff"/>
+<text x="74" y="283" font-size="15"><tspan fill="#8f7fb3">0b51e07</tspan> <tspan fill="#e9ddff" font-weight="600">init: bilgisayar mühendisliği yolculuğu</tspan></text>
+<text x="870" y="283" font-size="13" fill="#8f7fb3" text-anchor="end">Oca 2024</text>
+</g>
+</svg>

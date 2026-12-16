@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="150" viewBox="0 0 440 150" font-family="'JetBrains Mono','Fira Code',Consolas,'Courier New',monospace">
+<rect x="0.5" y="0.5" width="439" height="149" rx="14" fill="#0d0b14" stroke="#2a1f3d"/>
+<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.45s" dur="0.4s" fill="freeze"/>
+<rect x="22" y="26" width="12" height="15" rx="2" fill="none" stroke="#8f7fb3" stroke-width="1.6"/>
+<text x="44" y="39" font-size="17" font-weight="800" fill="#c77dff">Kod-Hekim</text>
+<text x="148" y="38" font-size="11" fill="#8f7fb3">Public</text>
+<text x="22" y="70" font-size="12.5" fill="#e9ddff">Açıklama eklenmedi.</text>
+<circle cx="28" cy="124" r="6" fill="#3572A5"/><text x="40" y="128" font-size="12" font-weight="700" fill="#e9ddff">Python</text>
+<text x="106" y="128" font-size="11" fill="#8f7fb3">TypeScript</text>
+<text x="192" y="128" font-size="11" fill="#8f7fb3">CSS</text>
+<text x="416" y="128" font-size="12" fill="#8f7fb3" text-anchor="end">★ 1</text>
+</g>
+<rect x="376" y="26" width="10" height="10" rx="2" fill="#9d4edd"><animate attributeName="opacity" values="1;0.3;1" dur="2.4s" begin="0.0s" repeatCount="indefinite"/></rect>
+<rect x="390" y="26" width="10" height="10" rx="2" fill="#c77dff"><animate attributeName="opacity" values="1;0.3;1" dur="2.4s" begin="0.4s" repeatCount="indefinite"/></rect>
+<rect x="404" y="26" width="10" height="10" rx="2" fill="#e0aaff"><animate attributeName="opacity" values="1;0.3;1" dur="2.4s" begin="0.8s" repeatCount="indefinite"/></rect>
+</svg>
