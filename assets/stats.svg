@@ -13,7 +13,7 @@
 <rect x="40" y="146" width="60" height="14" rx="2" fill="#c77dff" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.40s" dur="0.2s" fill="freeze"/></rect>
 <rect x="40" y="130" width="60" height="14" rx="2" fill="#e0aaff" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.45s" dur="0.2s" fill="freeze"/></rect>
 <rect x="40" y="114" width="60" height="14" rx="2" fill="#e0aaff" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.50s" dur="0.2s" fill="freeze"/></rect>
-<text x="70" y="104" font-size="16" font-weight="800" fill="#e9ddff" text-anchor="middle" opacity="0">78<animate attributeName="opacity" from="0" to="1" begin="0.55s" dur="0.3s" fill="freeze"/></text>
+<text x="70" y="104" font-size="16" font-weight="800" fill="#e9ddff" text-anchor="middle" opacity="0">80<animate attributeName="opacity" from="0" to="1" begin="0.55s" dur="0.3s" fill="freeze"/></text>
 <text x="70" y="314" font-size="13" fill="#8f7fb3" text-anchor="middle">commits</text>
 <rect x="132" y="274" width="60" height="14" rx="2" fill="#5a189a" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.15s" dur="0.2s" fill="freeze"/></rect>
 <rect x="132" y="258" width="60" height="14" rx="2" fill="#5a189a" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.20s" dur="0.2s" fill="freeze"/></rect>
@@ -29,7 +29,7 @@
 <rect x="408" y="274" width="60" height="14" rx="2" fill="#5a189a" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.60s" dur="0.2s" fill="freeze"/></rect>
 <rect x="408" y="258" width="60" height="14" rx="2" fill="#5a189a" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.65s" dur="0.2s" fill="freeze"/></rect>
 <rect x="408" y="242" width="60" height="14" rx="2" fill="#5a189a" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.70s" dur="0.2s" fill="freeze"/></rect>
-<text x="438" y="232" font-size="16" font-weight="800" fill="#e9ddff" text-anchor="middle" opacity="0">8<animate attributeName="opacity" from="0" to="1" begin="0.75s" dur="0.3s" fill="freeze"/></text>
+<text x="438" y="232" font-size="16" font-weight="800" fill="#e9ddff" text-anchor="middle" opacity="0">9<animate attributeName="opacity" from="0" to="1" begin="0.75s" dur="0.3s" fill="freeze"/></text>
 <text x="438" y="314" font-size="13" fill="#8f7fb3" text-anchor="middle">repos</text>
 <rect x="530.0" y="70.0" width="16.0" height="16.0" rx="2" fill="#e0aaff" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.60s" dur="0.3s" fill="freeze"/></rect>
 <rect x="548.0" y="70.0" width="16.0" height="16.0" rx="2" fill="#e0aaff" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.61s" dur="0.3s" fill="freeze"/></rect>
