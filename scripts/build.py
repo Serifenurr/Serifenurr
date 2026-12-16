@@ -54,6 +54,11 @@ MUTED = "#8f7fb3"
 DIM = "#5b4d7a"
 P = ["#3c126e", "#5a189a", "#7b2cbf", "#9d4edd", "#c77dff", "#e0aaff"]
 EMPTY = "#1b1528"
+
+# Baslik animasyonu zamanlamasi (saniye)
+PORTRAIT_SECONDS = 4.4   # portre pikselleri bu surede tane tane dolar
+NAME_STEP = 0.018        # isimde her pikselin bir sonrakinden once bekledigi sure
+TEXT_AT = 5.0            # alt yazilar ve tarama cizgisi en erken bu anda baslar
 FONT = "'JetBrains Mono','Fira Code',Consolas,'Courier New',monospace"
 W = 900
 
@@ -177,69 +182,59 @@ def header():
     cell = 260 / n
     rnd = random.Random(LOGIN)
     # Her piksel ayri bir kare: hucre ya "#rrggbb" (kendi rengi) ya da 1-6 mor seviyesi, 0 = bos.
-    # Videodaki gibi pikseller rastgele daginik noktalar halinde yoktan belirir: once seyrek,
-    # sonra hizlanarak bosluklar dolar. Her piksel rastgele bir "dalgaya" atanir.
+    # Pikseller rastgele daginik noktalar halinde tane tane yoktan belirir.
+    # 4096 piksel 256 kucuk dalgaya bolunur (her dalgada ~16 piksel) ve ~4.4 saniyeye yayilir.
     sz = cell - 0.6
-    waves = 36
+    waves = 256
     buckets = [[] for _ in range(waves)]
     for r, row in enumerate(grid):
         for c, val in enumerate(row):
             if val:
                 buckets[rnd.randrange(waves)].append((r, c, val))
     for k, pix in enumerate(buckets):
-        begin = 0.05 + 1.7 * (k / waves) ** 0.5  # erken dalgalar seyrek ve yavas, sonrakiler hizli
+        begin = 0.1 + PORTRAIT_SECONDS * (k / waves) ** 0.85
         body.append(f'<g opacity="0"><animate attributeName="opacity" values="0;1" '
-                    f'begin="{begin:.2f}s" dur="0.12s" fill="freeze"/>\n')
+                    f'begin="{begin:.2f}s" dur="0.25s" fill="freeze"/>\n')
         for r, c, val in pix:
             color = val if isinstance(val, str) else P[min(5, val - 1)]
             x, y = 30 + c * cell, 30 + r * cell
             if rnd.random() < 0.025:
                 body.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{sz:.1f}" height="{sz:.1f}" fill="{color}">'
-                            f'<animate attributeName="opacity" values="1;0.4;1" begin="{2.2 + rnd.random():.2f}s" '
+                            f'<animate attributeName="opacity" values="1;0.4;1" begin="{TEXT_AT + rnd.random():.2f}s" '
                             f'dur="{1.8 + rnd.random() * 2.5:.2f}s" repeatCount="indefinite"/></rect>')
             else:
                 body.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{sz:.1f}" height="{sz:.1f}" fill="{color}"/>')
         body.append("\n</g>\n")
     body.append('<rect x="28" y="-40" width="264" height="40" fill="url(#scan)">'
-                '<animate attributeName="y" values="-40;300" begin="2.2s" dur="3.2s" repeatCount="indefinite"/></rect>\n</g>\n')
+                f'<animate attributeName="y" values="-40;300" begin="{TEXT_AT:.1f}s" dur="3.2s" repeatCount="indefinite"/></rect>\n</g>\n')
 
     px, gap, x0 = 8, 1, 320
-    noise_cols = [P[1], P[2], P[3], P[4]]
 
-    def name(text, y0, start):
-        """Isim alani once rastgele yanip sonen karelerle dolar; harf olmayanlar soner,
-        harfler soldan saga netlesir (videodaki 'parazitten harfe' efekti)."""
-        cells, col = {}, 0
+    def name(text, y0, start, step):
+        """Isim harf harf, her harf de piksel piksel (rastgele sirayla) tane tane yazilir.
+        Her piksel once parlak beyaz-mor yanar, sonra kendi rengine oturur. Bitis zamanini dondurur."""
+        t = start
+        col = 0
         for ch in text:
             g = glyph(ch)
-            for r, row in enumerate(g):
-                for c, bit in enumerate(row):
-                    cells[(col + c, r)] = bit == "1"
-            col += len(g[0]) + 1
-        total = col - 1
-        for (c, r), on in sorted(cells.items()):
-            x, y = x0 + c * (px + gap), y0 + r * (px + gap)
-            appear = start + rnd.random() * 0.9            # parazit: rastgele an
-            settle = start + 0.9 + c / total * 0.8         # soldan saga netlesme
-            if on:
-                # harf: once soluk parazit karesi, netlesme aninda tam renge oturur
+            pix = [(col + c, r) for r, row in enumerate(g) for c, bit in enumerate(row) if bit == "1"]
+            rnd.shuffle(pix)
+            for c, r in pix:
+                x, y = x0 + c * (px + gap), y0 + r * (px + gap)
                 body.append(
                     f'<rect x="{x}" y="{y}" width="{px}" height="{px}" rx="1.5" fill="url(#g)" opacity="0">'
-                    f'<animate attributeName="opacity" values="0;0.45;0.2;0.6" begin="{appear:.2f}s" '
-                    f'dur="{max(0.2, settle - appear):.2f}s" fill="freeze"/>'
-                    f'<animate attributeName="opacity" values="0.6;1" begin="{settle:.2f}s" dur="0.15s" fill="freeze"/></rect>\n')
-            elif rnd.random() < 0.5:
-                # parazit karesi: yanar, titrer ve netlesme aninda soner
-                col_ = noise_cols[rnd.randrange(4)]
-                dur = max(0.25, settle - appear + 0.1)
-                body.append(
-                    f'<rect x="{x}" y="{y}" width="{px}" height="{px}" rx="1.5" fill="{col_}" opacity="0">'
-                    f'<animate attributeName="opacity" values="0;0.85;0.3;0.7;0" keyTimes="0;0.15;0.45;0.75;1" '
-                    f'begin="{appear:.2f}s" dur="{dur:.2f}s" fill="freeze"/></rect>\n')
+                    f'<animate attributeName="opacity" values="0;1" begin="{t:.2f}s" dur="0.12s" fill="freeze"/></rect>'
+                    f'<rect x="{x}" y="{y}" width="{px}" height="{px}" rx="1.5" fill="{P[5]}" opacity="0">'
+                    f'<animate attributeName="opacity" values="0;0.9;0" begin="{t:.2f}s" dur="0.45s" fill="freeze"/></rect>\n')
+                t += step
+            if pix:
+                t += step * 3  # harfler arasinda kisa nefes
+            col += len(g[0]) + 1
+        return t
 
-    name("ŞERİFE NUR", 30, 0.3)
-    name("YILMAZ", 116, 0.6)
-    t = 2.4  # isim oturduktan sonra alt yazilar
+    end = name("ŞERİFE NUR", 30, 0.4, NAME_STEP)
+    end = name("YILMAZ", 116, end + 0.2, NAME_STEP)
+    t = max(TEXT_AT, end + 0.3)  # isim bittikten sonra alt yazilar
     body += [
         f'<g opacity="0">{fade(t, 0.4)}<rect x="320" y="216" width="10" height="10" fill="{P[3]}"/>'
         f'<text x="340" y="226" fill="{TEXT}" font-size="20" font-weight="700">Bilgisayar Mühendisi Adayı</text></g>\n',
