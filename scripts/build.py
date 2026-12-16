@@ -177,49 +177,76 @@ def header():
     cell = 260 / n
     rnd = random.Random(LOGIN)
     # Her piksel ayri bir kare: hucre ya "#rrggbb" (kendi rengi) ya da 1-6 mor seviyesi, 0 = bos.
-    # Satirlar yukaridan asagi sirayla belirir; bazi pikseller yanip soner.
+    # Videodaki gibi pikseller rastgele daginik noktalar halinde yoktan belirir: once seyrek,
+    # sonra hizlanarak bosluklar dolar. Her piksel rastgele bir "dalgaya" atanir.
     sz = cell - 0.6
+    waves = 36
+    buckets = [[] for _ in range(waves)]
     for r, row in enumerate(grid):
-        body.append(f'<g opacity="0">{fade(0.03 * r, 0.25)}\n')
         for c, val in enumerate(row):
-            if not val:
-                continue
+            if val:
+                buckets[rnd.randrange(waves)].append((r, c, val))
+    for k, pix in enumerate(buckets):
+        begin = 0.05 + 1.7 * (k / waves) ** 0.5  # erken dalgalar seyrek ve yavas, sonrakiler hizli
+        body.append(f'<g opacity="0"><animate attributeName="opacity" values="0;1" '
+                    f'begin="{begin:.2f}s" dur="0.12s" fill="freeze"/>\n')
+        for r, c, val in pix:
             color = val if isinstance(val, str) else P[min(5, val - 1)]
-            anim = ""
-            if rnd.random() < 0.025:
-                anim = (f'<animate attributeName="opacity" values="1;0.4;1" begin="{0.03*r + 0.6:.2f}s" '
-                        f'dur="{1.8 + rnd.random() * 2.5:.2f}s" repeatCount="indefinite"/>')
             x, y = 30 + c * cell, 30 + r * cell
-            if anim:
-                body.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{sz:.1f}" height="{sz:.1f}" fill="{color}">{anim}</rect>')
+            if rnd.random() < 0.025:
+                body.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{sz:.1f}" height="{sz:.1f}" fill="{color}">'
+                            f'<animate attributeName="opacity" values="1;0.4;1" begin="{2.2 + rnd.random():.2f}s" '
+                            f'dur="{1.8 + rnd.random() * 2.5:.2f}s" repeatCount="indefinite"/></rect>')
             else:
                 body.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{sz:.1f}" height="{sz:.1f}" fill="{color}"/>')
         body.append("\n</g>\n")
     body.append('<rect x="28" y="-40" width="264" height="40" fill="url(#scan)">'
-                '<animate attributeName="y" values="-40;300" begin="1.8s" dur="3.2s" repeatCount="indefinite"/></rect>\n</g>\n')
+                '<animate attributeName="y" values="-40;300" begin="2.2s" dur="3.2s" repeatCount="indefinite"/></rect>\n</g>\n')
 
     px, gap, x0 = 8, 1, 320
+    noise_cols = [P[1], P[2], P[3], P[4]]
 
     def name(text, y0, start):
-        col = 0
+        """Isim alani once rastgele yanip sonen karelerle dolar; harf olmayanlar soner,
+        harfler soldan saga netlesir (videodaki 'parazitten harfe' efekti)."""
+        cells, col = {}, 0
         for ch in text:
             g = glyph(ch)
             for r, row in enumerate(g):
                 for c, bit in enumerate(row):
-                    if bit == "1":
-                        body.append(sq(x0 + (col + c) * (px + gap), y0 + r * (px + gap), px, "url(#g)",
-                                       start + 0.025 * (col + c)))
+                    cells[(col + c, r)] = bit == "1"
             col += len(g[0]) + 1
+        total = col - 1
+        for (c, r), on in sorted(cells.items()):
+            x, y = x0 + c * (px + gap), y0 + r * (px + gap)
+            appear = start + rnd.random() * 0.9            # parazit: rastgele an
+            settle = start + 0.9 + c / total * 0.8         # soldan saga netlesme
+            if on:
+                # harf: once soluk parazit karesi, netlesme aninda tam renge oturur
+                body.append(
+                    f'<rect x="{x}" y="{y}" width="{px}" height="{px}" rx="1.5" fill="url(#g)" opacity="0">'
+                    f'<animate attributeName="opacity" values="0;0.45;0.2;0.6" begin="{appear:.2f}s" '
+                    f'dur="{max(0.2, settle - appear):.2f}s" fill="freeze"/>'
+                    f'<animate attributeName="opacity" values="0.6;1" begin="{settle:.2f}s" dur="0.15s" fill="freeze"/></rect>\n')
+            elif rnd.random() < 0.5:
+                # parazit karesi: yanar, titrer ve netlesme aninda soner
+                col_ = noise_cols[rnd.randrange(4)]
+                dur = max(0.25, settle - appear + 0.1)
+                body.append(
+                    f'<rect x="{x}" y="{y}" width="{px}" height="{px}" rx="1.5" fill="{col_}" opacity="0">'
+                    f'<animate attributeName="opacity" values="0;0.85;0.3;0.7;0" keyTimes="0;0.15;0.45;0.75;1" '
+                    f'begin="{appear:.2f}s" dur="{dur:.2f}s" fill="freeze"/></rect>\n')
 
-    name("ŞERİFE NUR", 30, 0.2)
-    name("YILMAZ", 116, 0.9)
+    name("ŞERİFE NUR", 30, 0.3)
+    name("YILMAZ", 116, 0.6)
+    t = 2.4  # isim oturduktan sonra alt yazilar
     body += [
-        f'<rect x="320" y="216" width="10" height="10" fill="{P[3]}"/>\n',
-        f'<text x="340" y="226" fill="{TEXT}" font-size="20" font-weight="700">Bilgisayar Mühendisi Adayı</text>\n',
-        f'<text x="340" y="254" fill="{MUTED}" font-size="15">Python · Flutter · Web · Yapay Zekâ</text>\n',
-        f'<text x="320" y="290" fill="{P[4]}" font-size="15">~/serifenurr $ <tspan fill="{TEXT}">whoami</tspan></text>\n',
+        f'<g opacity="0">{fade(t, 0.4)}<rect x="320" y="216" width="10" height="10" fill="{P[3]}"/>'
+        f'<text x="340" y="226" fill="{TEXT}" font-size="20" font-weight="700">Bilgisayar Mühendisi Adayı</text></g>\n',
+        f'<g opacity="0">{fade(t + 0.3, 0.4)}<text x="340" y="254" fill="{MUTED}" font-size="15">Python · Flutter · Web · Yapay Zekâ</text></g>\n',
+        f'<g opacity="0">{fade(t + 0.6, 0.4)}<text x="320" y="290" fill="{P[4]}" font-size="15">~/serifenurr $ <tspan fill="{TEXT}">whoami</tspan></text>'
         f'<rect x="514" y="277" width="9" height="16" fill="{P[5]}">'
-        '<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1s" repeatCount="indefinite"/></rect>\n',
+        '<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1s" repeatCount="indefinite"/></rect></g>\n',
     ]
     return svg(320, body)
 
