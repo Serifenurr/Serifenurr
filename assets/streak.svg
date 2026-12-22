@@ -379,12 +379,13 @@
 <rect x="678.0" y="152.0" width="10.0" height="10.0" rx="2" fill="#1b1528" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="1.38s" dur="0.3s" fill="freeze"/></rect>
 <rect x="690.0" y="80.0" width="10.0" height="10.0" rx="2" fill="#9d4edd" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="1.40s" dur="0.3s" fill="freeze"/></rect>
 <rect x="690.0" y="92.0" width="10.0" height="10.0" rx="2" fill="#1b1528" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="1.40s" dur="0.3s" fill="freeze"/></rect>
+<rect x="690.0" y="104.0" width="10.0" height="10.0" rx="2" fill="#1b1528" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="1.40s" dur="0.3s" fill="freeze"/></rect>
 <text x="30" y="101" font-size="10" fill="#8f7fb3">Pzt</text>
 <text x="30" y="125" font-size="10" fill="#8f7fb3">Çar</text>
 <text x="30" y="149" font-size="10" fill="#8f7fb3">Cum</text>
 <rect x="66" y="76" width="36" height="90" rx="4" fill="#e0aaff" opacity="0.18"><animate attributeName="x" values="66;666;66" dur="6s" begin="1.5s" repeatCount="indefinite"/></rect>
 <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="1.20s" dur="0.3s" fill="freeze"/><text x="735" y="96" font-size="18" font-weight="800" fill="#e0aaff">107</text><text x="735" y="110" font-size="11" fill="#8f7fb3">bu yıl katkı</text></g>
-<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="1.40s" dur="0.3s" fill="freeze"/><text x="735" y="130" font-size="18" font-weight="800" fill="#e9ddff">1 gün</text><text x="735" y="144" font-size="11" fill="#8f7fb3">güncel seri</text></g>
+<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="1.40s" dur="0.3s" fill="freeze"/><text x="735" y="130" font-size="18" font-weight="800" fill="#e9ddff">0 gün</text><text x="735" y="144" font-size="11" fill="#8f7fb3">güncel seri</text></g>
 <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="1.60s" dur="0.3s" fill="freeze"/><text x="735" y="164" font-size="18" font-weight="800" fill="#e9ddff">3 gün</text><text x="735" y="178" font-size="11" fill="#8f7fb3">en uzun seri</text></g>
 <text x="66" y="199" font-size="11" fill="#8f7fb3">az</text>
 <rect x="90.0" y="190.0" width="10.0" height="10.0" rx="2" fill="#1b1528"/>
