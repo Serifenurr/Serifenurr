@@ -380,6 +380,7 @@
 <rect x="690.0" y="80.0" width="10.0" height="10.0" rx="2" fill="#9d4edd" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="1.40s" dur="0.3s" fill="freeze"/></rect>
 <rect x="690.0" y="92.0" width="10.0" height="10.0" rx="2" fill="#1b1528" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="1.40s" dur="0.3s" fill="freeze"/></rect>
 <rect x="690.0" y="104.0" width="10.0" height="10.0" rx="2" fill="#1b1528" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="1.40s" dur="0.3s" fill="freeze"/></rect>
+<rect x="690.0" y="116.0" width="10.0" height="10.0" rx="2" fill="#1b1528" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="1.40s" dur="0.3s" fill="freeze"/></rect>
 <text x="30" y="101" font-size="10" fill="#8f7fb3">Pzt</text>
 <text x="30" y="125" font-size="10" fill="#8f7fb3">Çar</text>
 <text x="30" y="149" font-size="10" fill="#8f7fb3">Cum</text>
